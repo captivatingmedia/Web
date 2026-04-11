@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- ─── SEO ─── -->
+  <title>Alexandra Voss — Fine Art Photography</title>
+  <meta name="description" content="Award-winning fine art photography by Alexandra Voss. Landscapes, portraits, street and wildlife photography available as limited edition archival prints.">
+  <meta name="author" content="Alexandra Voss">
+  <meta property="og:title" content="Alexandra Voss — Fine Art Photography">
+  <meta property="og:description" content="Award-winning fine art photography — limited edition prints available worldwide.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!--
+    ─── Content Security Policy ───
+    NOTE: 'unsafe-inline' for scripts is needed for the Tailwind CDN config object.
+    For production, compile Tailwind CSS statically (npx tailwindcss build) and
+    remove the CDN script — then this can be tightened to remove 'unsafe-inline'.
+    See README.md for production build instructions.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    img-src 'self' https://images.unsplash.com data: blob:;
+    font-src 'self' https://fonts.gstatic.com;
+    connect-src 'self' https://formspree.io;
+    form-action https://formspree.io;
+    frame-ancestors 'none';
+    object-src 'none';
+    base-uri 'self';
+  ">
+
+  <!-- ─── Preload critical assets ─── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload above-the-fold hero image (largest contentful paint candidate) -->
+  <link rel="preload" as="image"
+    href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80"
+    imagesrcset="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=768&q=75 768w,
+                 https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1280&q=80 1280w,
+                 https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=85 1920w"
+    imagesizes="100vw"
+    fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+  <link rel="preload" as="style" href="styles.css">
+  <link rel="preload" as="script" href="script.js">
+
+  <!-- ─── Google Fonts ─── -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- ─── Tailwind CSS 3 (CDN Play) ─── -->
+  <!--
+    SRI Note: The Tailwind Play CDN generates CSS dynamically and cannot use SRI
+    hashes. For production, run: npx tailwindcss -i styles.css -o dist/styles.css
+    then serve the static file with a proper SRI hash on the <link> tag.
+  -->
+  <script>
+    // Tailwind configuration — must precede CDN script
+    tailwind = {
+      config: {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              gold: {
+                300: '#f0d060',
+                400: '#d4af37',
+                500: '#b8860b',
+              },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ─── Custom Styles ─── -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-stone-950 text-stone-100 font-sans antialiased">
+
+  <!-- Skip navigation for accessibility -->
+  <a href="#gallery" class="skip-link">Skip to gallery</a>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================= -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <!-- Wordmark -->
+        <a href="#" class="font-serif text-xl lg:text-2xl font-light tracking-[0.25em] uppercase hover:text-gold-400 transition-colors duration-300" aria-label="Alexandra Voss — Home">
+          A.Voss
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-8" role="list">
+          <a href="#gallery" role="listitem" class="text-xs tracking-[0.2em] uppercase font-light text-stone-400 hover:text-white transition-colors duration-300">Gallery</a>
+          <a href="#about"   role="listitem" class="text-xs tracking-[0.2em] uppercase font-light text-stone-400 hover:text-white transition-colors duration-300">About</a>
+          <a href="#contact" role="listitem" class="text-xs tracking-[0.2em] uppercase font-light text-stone-400 hover:text-white transition-colors duration-300">Contact</a>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Dark / light mode toggle -->
+          <button id="theme-toggle" class="w-9 h-9 flex items-center justify-center rounded-full border border-stone-700 hover:border-stone-500 transition-colors duration-300" aria-label="Toggle colour scheme">
+            <!-- Sun (visible in dark mode — click to go light) -->
+            <svg id="icon-sun" class="w-4 h-4 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+            </svg>
+            <!-- Moon (visible in light mode — click to go dark) -->
+            <svg id="icon-moon" class="w-4 h-4 text-stone-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <!-- Mobile hamburger -->
+          <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-menu" class="mobile-menu-closed md:hidden bg-stone-950/95 backdrop-blur-md border-t border-stone-800/50" aria-hidden="true">
+      <nav class="px-6 py-6 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#gallery" class="mobile-nav-link text-sm tracking-[0.2em] uppercase font-light text-stone-300 hover:text-white py-3 border-b border-stone-800/40 transition-colors">Gallery</a>
+        <a href="#about"   class="mobile-nav-link text-sm tracking-[0.2em] uppercase font-light text-stone-300 hover:text-white py-3 border-b border-stone-800/40 transition-colors">About</a>
+        <a href="#contact" class="mobile-nav-link text-sm tracking-[0.2em] uppercase font-light text-stone-300 hover:text-white py-3 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+    <section id="hero" class="relative h-screen min-h-[600px] flex items-end pb-20 lg:pb-28 overflow-hidden" aria-label="Hero">
+
+      <!-- Background image with srcset for optimal loading at every viewport -->
+      <div class="absolute inset-0" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80"
+          srcset="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=768&q=75 768w,
+                  https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1280&q=80 1280w,
+                  https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=85 1920w,
+                  https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2560&q=85 2560w"
+          sizes="100vw"
+          alt=""
+          class="w-full h-full object-cover hero-img"
+          fetchpriority="high"
+          decoding="sync"
+          width="1920"
+          height="1280"
+        >
+        <!-- Gradient: dark at bottom for text legibility, slight vignette top -->
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-stone-950/10"></div>
+      </div>
+
+      <!-- Headline content -->
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <p  class="hero-label  font-sans text-[10px] tracking-[0.35em] uppercase text-gold-400 mb-5">Fine Art Photography</p>
+        <h1 class="hero-title  font-serif text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-light leading-[0.92] text-white mb-6">
+          Alexandra<br>
+          <em class="font-light italic text-stone-300">Voss</em>
+        </h1>
+        <p class="hero-sub font-sans text-sm font-light text-stone-400 max-w-xs leading-relaxed">
+          Capturing the extraordinary in the everyday — limited edition archival prints available worldwide.
+        </p>
+        <div class="hero-cta mt-10">
+          <a href="#gallery" class="inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase text-white border-b border-white/25 pb-1 hover:border-gold-400 hover:text-gold-400 transition-all duration-300 group" aria-label="View photography collection">
+            View Collection
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll nudge -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-nudge text-center" aria-hidden="true">
+        <div class="w-px h-12 bg-gradient-to-b from-transparent to-white/30 mx-auto mb-2"></div>
+        <span class="text-[9px] tracking-[0.3em] uppercase text-stone-500">Scroll</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GALLERY
+    ========================================================= -->
+    <section id="gallery" class="py-24 lg:py-36 bg-stone-950" aria-label="Portfolio gallery">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section header -->
+        <div class="text-center mb-14 reveal">
+          <p class="font-sans text-[10px] tracking-[0.35em] uppercase text-gold-400 mb-4">Portfolio</p>
+          <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-white">The Collection</h2>
+        </div>
+
+        <!-- Category filter bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-14 reveal" role="group" aria-label="Filter gallery by category">
+          <button class="filter-btn active" data-filter="all"       aria-pressed="true"  type="button">All</button>
+          <button class="filter-btn"        data-filter="landscape" aria-pressed="false" type="button">Landscape</button>
+          <button class="filter-btn"        data-filter="portrait"  aria-pressed="false" type="button">Portrait</button>
+          <button class="filter-btn"        data-filter="street"    aria-pressed="false" type="button">Street</button>
+          <button class="filter-btn"        data-filter="wildlife"  aria-pressed="false" type="button">Wildlife</button>
+          <button class="filter-btn"        data-filter="abstract"  aria-pressed="false" type="button">Abstract</button>
+        </div>
+
+        <!-- Masonry grid — items injected by JS -->
+        <div id="masonry-grid" class="masonry-grid" role="list" aria-label="Photography works" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT
+    ========================================================= -->
+    <section id="about" class="py-24 lg:py-36 bg-stone-900" aria-label="About the photographer">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-28 items-center">
+
+          <!-- Portrait image -->
+          <div class="reveal about-img-wrap">
+            <div class="relative inline-block w-full">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80"
+                srcset="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75 600w,
+                        https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80 800w,
+                        https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=1100&q=85 1100w"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                alt="Photographer Alexandra Voss"
+                class="w-full aspect-[3/4] object-cover"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="1067"
+              >
+              <!-- Offset decorative border -->
+              <div class="about-deco-border" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div class="reveal">
+            <p class="font-sans text-[10px] tracking-[0.35em] uppercase text-gold-400 mb-6">About</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-light text-white mb-8 leading-tight">
+              Light is the<br>
+              <em class="italic text-stone-300">language</em>
+            </h2>
+            <div class="space-y-5 text-stone-400 font-sans font-light leading-relaxed text-[0.9rem]">
+              <p>Based between New York and Patagonia, I've spent fifteen years chasing the light that transforms the ordinary into the transcendent. My work has been exhibited at galleries across three continents and featured in publications including National Geographic and Vogue Italia.</p>
+              <p>Every print is produced on Hahnemühle Photo Rag using museum-quality pigment inks — crafted to last for generations without colour shift or fading. Each edition is strictly limited and hand-signed.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-6 mt-12 pt-10 border-t border-stone-800">
+              <div>
+                <p class="font-serif text-3xl font-light text-white">15+</p>
+                <p class="text-[10px] tracking-[0.2em] uppercase text-stone-500 mt-1.5">Years</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-light text-white">42</p>
+                <p class="text-[10px] tracking-[0.2em] uppercase text-stone-500 mt-1.5">Countries</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-light text-white">200+</p>
+                <p class="text-[10px] tracking-[0.2em] uppercase text-stone-500 mt-1.5">Prints Sold</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT
+    ========================================================= -->
+    <section id="contact" class="py-24 lg:py-36 bg-stone-950" aria-label="Contact">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-xl mx-auto">
+
+          <!-- Header -->
+          <div class="text-center mb-14 reveal">
+            <p class="font-sans text-[10px] tracking-[0.35em] uppercase text-gold-400 mb-4">Get in Touch</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-light text-white mb-4">Commission a Print</h2>
+            <p class="text-stone-400 font-sans font-light text-sm leading-relaxed">Enquire about limited edition prints, licensing, or commission work.</p>
+          </div>
+
+          <!--
+            Contact form via Formspree.
+            Replace YOUR_FORM_ID with your actual Formspree endpoint ID.
+            Formspree provides server-side validation + spam filtering.
+            The hidden _gotcha field is an additional client-side honeypot.
+          -->
+          <form
+            id="contact-form"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            class="space-y-5 reveal"
+            novalidate
+            aria-label="Contact form"
+          >
+            <!-- Honeypot: hidden from real users, filled by bots -->
+            <input
+              type="text"
+              name="_gotcha"
+              style="display:none !important"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            >
+
+            <!-- Name -->
+            <div class="field-group">
+              <label for="cf-name" class="field-label">Name <span class="text-gold-400" aria-label="required">*</span></label>
+              <input type="text"  id="cf-name"    name="name"    class="field-input" placeholder="Your full name"   required autocomplete="name"  aria-required="true" aria-describedby="err-name">
+              <p class="field-error" id="err-name" role="alert" aria-live="assertive"></p>
+            </div>
+
+            <!-- Email -->
+            <div class="field-group">
+              <label for="cf-email" class="field-label">Email <span class="text-gold-400" aria-label="required">*</span></label>
+              <input type="email" id="cf-email"   name="email"   class="field-input" placeholder="your@email.com"   required autocomplete="email" aria-required="true" aria-describedby="err-email">
+              <p class="field-error" id="err-email" role="alert" aria-live="assertive"></p>
+            </div>
+
+            <!-- Interest -->
+            <div class="field-group">
+              <label for="cf-subject" class="field-label">Interest</label>
+              <select id="cf-subject" name="subject" class="field-input field-select">
+                <option value="">Select an option</option>
+                <option value="print">Limited Edition Print Purchase</option>
+                <option value="license">Licensing &amp; Commercial Use</option>
+                <option value="commission">Commission Work</option>
+                <option value="exhibition">Exhibition Enquiry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="field-group">
+              <label for="cf-message" class="field-label">Message <span class="text-gold-400" aria-label="required">*</span></label>
+              <textarea id="cf-message" name="message" class="field-input resize-none" rows="5" placeholder="Tell me about your enquiry…" required aria-required="true" aria-describedby="err-message"></textarea>
+              <p class="field-error" id="err-message" role="alert" aria-live="assertive"></p>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" id="submit-btn" class="submit-btn" aria-live="polite">
+              <span class="submit-text">Send Enquiry</span>
+              <span class="submit-loading" aria-hidden="true">Sending…</span>
+            </button>
+
+            <!-- Status messages -->
+            <div id="form-success" class="status-msg status-success hidden" role="status" aria-live="polite">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <p class="text-sm font-light">Thank you — I'll be in touch within 48 hours.</p>
+            </div>
+            <div id="form-error-msg" class="status-msg status-error hidden" role="alert" aria-live="assertive">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <p class="text-sm font-light">Something went wrong. Please try again or email directly.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="py-12 bg-stone-900 border-t border-stone-800/60" aria-label="Site footer">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <p class="font-serif text-lg font-light tracking-[0.25em] uppercase">A.Voss</p>
+        <p class="text-xs text-stone-500 tracking-wide">&copy; <span id="footer-year"></span> Alexandra Voss. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-[11px] tracking-[0.2em] uppercase text-stone-500 hover:text-white transition-colors duration-300" aria-label="Instagram">Instagram</a>
+          <a href="#" class="text-[11px] tracking-[0.2em] uppercase text-stone-500 hover:text-white transition-colors duration-300" aria-label="500px portfolio">500px</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LIGHTBOX
+  ========================================================= -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+    aria-hidden="true"
+  >
+    <!-- Backdrop (click to close) -->
+    <div id="lb-backdrop" class="absolute inset-0 bg-stone-950/96 backdrop-blur-sm"></div>
+
+    <!-- UI layer -->
+    <div class="relative z-10 h-full flex flex-col pointer-events-none">
+
+      <!-- Top bar -->
+      <div class="flex items-start justify-between px-5 sm:px-8 pt-5 pb-3 flex-shrink-0 pointer-events-auto">
+        <div class="min-w-0 pr-4">
+          <p id="lb-title"    class="font-serif text-base sm:text-lg font-light text-white leading-tight truncate"></p>
+          <p id="lb-location" class="text-[10px] tracking-[0.2em] uppercase text-stone-400 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-3 flex-shrink-0">
+          <span id="lb-counter" class="text-xs text-stone-400 tabular-nums" aria-live="polite"></span>
+          <button id="lb-close" class="lb-ctrl-btn" aria-label="Close image viewer (Esc)">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Image stage -->
+      <div class="flex-1 relative flex items-center justify-center min-h-0 px-14 sm:px-16 pointer-events-auto">
+        <!-- Spinner shown while image loads -->
+        <div id="lb-loader" class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+
+        <img
+          id="lb-img"
+          class="lb-image"
+          alt=""
+          draggable="false"
+          loading="eager"
+        >
+
+        <!-- Prev / Next -->
+        <button id="lb-prev" class="lb-nav-btn absolute left-1 sm:left-2" aria-label="Previous image (← arrow key)">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button id="lb-next" class="lb-nav-btn absolute right-1 sm:right-2" aria-label="Next image (→ arrow key)">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thumbnail strip -->
+      <div id="lb-thumbs" class="flex-shrink-0 flex items-center justify-center gap-1.5 py-4 px-4 overflow-x-auto pointer-events-auto" aria-label="Thumbnail navigation" role="list"></div>
+    </div>
+  </div>
+
+  <!-- Main script (deferred, non-blocking) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
